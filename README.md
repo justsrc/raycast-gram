@@ -63,7 +63,7 @@ From each extension result, you can quickly:
 
 ## Credits & Acknowledgements
 
-This extension started out as a fork of the [Raycast extension for Zed](https://www.raycast.com/ewgenius/zed-recent-projects), created by **ewgenius** and contributors (tleo19, jylamont, pernielsentikaer, tm.wrnr, true-real-michael, xmorse, ivens_joris, npc203, FollowTheProcess).
+This extension started out as a fork of the [Raycast extension for Zed](https://www.raycast.com/ewgenius/zed-recent-projects), created by **ewgenius** and contributors (tleo19, jylamont, pernielsentikaer, tm.wrnr, true-real-michael, xmorse, ivens_joris, npc203, FollowTheProcess, lvigerust, xndrbyte, szupzj18, remorses, PushUpek, aliafshany, itsthilinar, saintwinkle, sxn, CasLinden).
 
 This project would not have been possible without their work.
 
