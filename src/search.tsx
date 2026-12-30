@@ -229,7 +229,7 @@ function OpenInGramAction({ entry, revalidate }: { entry: Entry; revalidate: () 
   };
 
   // Remote (SSH) entries: paths are relative and not usable with the CLI directly;
-  // fall back to the URI scheme (ssh://user@host/path) which Zed handles natively.
+  // fall back to the URI scheme (ssh://user@host/path) which Gram handles natively.
   if (entry.type === "remote") {
     return (
       <Action.Open
