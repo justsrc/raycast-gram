@@ -24,13 +24,35 @@
       "title": "Open in Gram",
       "subtitle": "Current Finder selection",
       "description": "Opens the currently selected Finder item in Gram",
-      "mode": "no-view"
+      "mode": "no-view",
+      "preferences": [
+        {
+          "name": "openInNewWindow",
+          "type": "checkbox",
+          "title": "Window",
+          "required": false,
+          "label": "Open in New Window",
+          "default": false,
+          "description": "Open selected items in a new Gram window"
+        }
+      ]
     },
     {
       "name": "search",
       "title": "Search & Open Recent Projects",
       "description": "Search and open recent projects in Gram",
-      "mode": "view"
+      "mode": "view",
+      "preferences": [
+        {
+          "name": "openInNewWindow",
+          "type": "checkbox",
+          "title": "Window",
+          "required": false,
+          "label": "Open in New Window",
+          "default": false,
+          "description": "Open projects in a new Gram window"
+        }
+      ]
     },
     {
       "name": "manage-extensions",

@@ -15,7 +15,7 @@ import {
   Toast,
   Keyboard,
 } from "@raycast/api";
-import { closeGramWindow, GramBuild, openWithGramCli } from "./lib/gram";
+import { closeGramWindow, GramBuild, MISSING_CLI_NEW_WINDOW_MESSAGE, openWithGramCli } from "./lib/gram";
 import { showOpenStatus } from "./lib/preferences";
 import { openProject } from "./lib/open-project";
 import { isMultiFolder, Workspace } from "./lib/workspaces";
@@ -220,6 +220,9 @@ function OpenInGramAction({ entry, revalidate }: { entry: Entry; revalidate: () 
 
   const actionTitle = entry.isOpen ? "Focus Window" : "Open in Gram";
 
+  // Already open projects keep focusing their existing window
+  const newWindow = getPreferenceValues<Preferences.Search>().openInNewWindow && !entry.isOpen;
+
   // Helper to trigger staggered revalidations while Raycast is in the background.
   // This gives Gram enough time to launch and update its SQLite DB.
   const triggerRevalidation = () => {
@@ -246,7 +249,7 @@ function OpenInGramAction({ entry, revalidate }: { entry: Entry; revalidate: () 
   if (isEntryMultiFolder(entry) && cliPath) {
     const openMultiFolder = async () => {
       try {
-        await openProject(() => openWithGramCli(cliPath, entry.paths), closeMainWindow);
+        await openProject(() => openWithGramCli(cliPath, entry.paths, newWindow), closeMainWindow);
         triggerRevalidation();
       } catch (error) {
         await showToast({
@@ -263,7 +266,7 @@ function OpenInGramAction({ entry, revalidate }: { entry: Entry; revalidate: () 
   if (cliPath) {
     const openSingleFolder = async () => {
       try {
-        await openProject(() => openWithGramCli(cliPath, [entry.paths[0]]), closeMainWindow);
+        await openProject(() => openWithGramCli(cliPath, [entry.paths[0]], newWindow), closeMainWindow);
         triggerRevalidation();
       } catch (error) {
         await showToast({
@@ -274,6 +277,17 @@ function OpenInGramAction({ entry, revalidate }: { entry: Entry; revalidate: () 
       }
     };
     return <Action title={actionTitle} icon={gramIcon} onAction={openSingleFolder} />;
+  }
+
+  if (newWindow) {
+    const notifyMissingCli = async () => {
+      await showToast({
+        style: Toast.Style.Failure,
+        title: "Failed to open workspace",
+        message: MISSING_CLI_NEW_WINDOW_MESSAGE,
+      });
+    };
+    return <Action title={actionTitle} icon={gramIcon} onAction={notifyMissingCli} />;
   }
 
   // Fallback: open via URI scheme

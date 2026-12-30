@@ -6,6 +6,9 @@ import { gramBuild } from "./preferences";
 import fs from "fs";
 import { runAppleScript } from "@raycast/utils";
 
+export const MISSING_CLI_NEW_WINDOW_MESSAGE =
+  "Gram CLI not found. Run 'gram: install cli' in Gram to open in a new window.";
+
 export type GramBuild = Preferences["build"];
 export type GramBundleId = "app.liten.Gram" | "app.liten.Gram-Dev";
 
