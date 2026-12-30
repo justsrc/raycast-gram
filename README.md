@@ -9,6 +9,7 @@ Streamline your workflow with the Raycast Extension for [Gram](https://gram-edit
 ## Features
 
 *   **Search & Open Recent Projects:** Access your recently opened projects in Gram.
+*   **Open in New Window:** Choose to open selected Finder items and recent projects in a new Gram window.
 *   **Pin Favorites:** Pin your most frequently used workspaces to the top of the list for instant access.
 *   **Quick Open in Gram:** Open files or projects directly from Raycast.
 *   **Manage Extensions:** Search for, install, uninstall, update, or downgrade extensions.
