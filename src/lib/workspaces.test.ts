@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { parseGramWorkspace } from "./workspaces";
 
 describe("parseGramWorkspace", () => {
-  it("parse local workspace with single path", () => {
+  it("parses local workspace with single path", () => {
     expect(
       parseGramWorkspace({
         id: 1,
@@ -16,7 +16,7 @@ describe("parseGramWorkspace", () => {
     ).toMatchSnapshot();
   });
 
-  it("parse local workspace with multiple paths", () => {
+  it("parses local workspace with multiple paths", () => {
     expect(
       parseGramWorkspace({
         id: 1,
@@ -31,7 +31,7 @@ describe("parseGramWorkspace", () => {
     ).toMatchSnapshot();
   });
 
-  it("parse remote workspace with single path, no user, no port", () => {
+  it("parses remote workspace with single path, no user, no port", () => {
     expect(
       parseGramWorkspace({
         id: 1,
@@ -50,7 +50,7 @@ describe("parseGramWorkspace", () => {
     ).toMatchSnapshot();
   });
 
-  it("parse remote workspace with single path, with user, no port", () => {
+  it("parses remote workspace with single path, with user, no port", () => {
     expect(
       parseGramWorkspace({
         id: 1,
@@ -69,7 +69,7 @@ describe("parseGramWorkspace", () => {
     ).toMatchSnapshot();
   });
 
-  it("parse remote workspace with single path, no user, with port", () => {
+  it("parses remote workspace with single path, no user, with port", () => {
     expect(
       parseGramWorkspace({
         id: 1,
@@ -88,7 +88,7 @@ describe("parseGramWorkspace", () => {
     ).toMatchSnapshot();
   });
 
-  it("parse remote workspace with single path, with user and port", () => {
+  it("parses remote workspace with single path, with user and port", () => {
     expect(
       parseGramWorkspace({
         id: 1,
@@ -107,7 +107,7 @@ describe("parseGramWorkspace", () => {
     ).toMatchSnapshot();
   });
 
-  it("parse remote workspace with multiple paths", () => {
+  it("parses remote workspace with multiple paths", () => {
     expect(
       parseGramWorkspace({
         id: 1,

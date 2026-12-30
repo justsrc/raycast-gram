@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`parseGramWorkspace > parse local workspace with multiple paths 1`] = `
+exports[`parseGramWorkspace > parses local workspace with multiple paths 1`] = `
 {
   "id": 1,
   "lastOpened": 1757750879526,
@@ -13,7 +13,7 @@ exports[`parseGramWorkspace > parse local workspace with multiple paths 1`] = `
 }
 `;
 
-exports[`parseGramWorkspace > parse local workspace with single path 1`] = `
+exports[`parseGramWorkspace > parses local workspace with single path 1`] = `
 {
   "id": 1,
   "lastOpened": 1757750879526,
@@ -25,7 +25,7 @@ exports[`parseGramWorkspace > parse local workspace with single path 1`] = `
 }
 `;
 
-exports[`parseGramWorkspace > parse remote workspace with multiple paths 1`] = `
+exports[`parseGramWorkspace > parses remote workspace with multiple paths 1`] = `
 {
   "host": "example.com",
   "id": 1,
@@ -39,7 +39,7 @@ exports[`parseGramWorkspace > parse remote workspace with multiple paths 1`] = `
 }
 `;
 
-exports[`parseGramWorkspace > parse remote workspace with single path, no user, no port 1`] = `
+exports[`parseGramWorkspace > parses remote workspace with single path, no user, no port 1`] = `
 {
   "host": "example.com",
   "id": 1,
@@ -52,7 +52,7 @@ exports[`parseGramWorkspace > parse remote workspace with single path, no user, 
 }
 `;
 
-exports[`parseGramWorkspace > parse remote workspace with single path, no user, with port 1`] = `
+exports[`parseGramWorkspace > parses remote workspace with single path, no user, with port 1`] = `
 {
   "host": "example.com",
   "id": 1,
@@ -65,7 +65,7 @@ exports[`parseGramWorkspace > parse remote workspace with single path, no user, 
 }
 `;
 
-exports[`parseGramWorkspace > parse remote workspace with single path, with user and port 1`] = `
+exports[`parseGramWorkspace > parses remote workspace with single path, with user and port 1`] = `
 {
   "host": "example.com",
   "id": 1,
@@ -78,7 +78,7 @@ exports[`parseGramWorkspace > parse remote workspace with single path, with user
 }
 `;
 
-exports[`parseGramWorkspace > parse remote workspace with single path, with user, no port 1`] = `
+exports[`parseGramWorkspace > parses remote workspace with single path, with user, no port 1`] = `
 {
   "host": "example.com",
   "id": 1,
