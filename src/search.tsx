@@ -97,7 +97,7 @@ export function Command() {
                         title="Unpin Entry"
                         icon={Icon.PinDisabled}
                         onAction={() => unpinEntry(entry)}
-                        shortcut={{ modifiers: ["cmd", "shift"], key: "p" }}
+                        shortcut={Keyboard.Shortcut.Common.Pin}
                       />
                       {entry.order > 0 ? (
                         <Action
@@ -152,7 +152,7 @@ export function Command() {
                         title="Pin Entry"
                         icon={Icon.Pin}
                         onAction={() => pinEntry(entry)}
-                        shortcut={{ modifiers: ["cmd", "shift"], key: "p" }}
+                        shortcut={Keyboard.Shortcut.Common.Pin}
                       />
                     }
                   />
@@ -302,7 +302,7 @@ function RemoveActionSection({
         title="Remove from Recent Projects"
         style={Action.Style.Destructive}
         onAction={() => onRemoveEntry()}
-        shortcut={{ modifiers: ["ctrl"], key: "x" }}
+        shortcut={Keyboard.Shortcut.Common.Remove}
       />
 
       <Action
@@ -310,7 +310,7 @@ function RemoveActionSection({
         title="Remove All Recent Projects"
         style={Action.Style.Destructive}
         onAction={() => onRemoveAllEntries()}
-        shortcut={{ modifiers: ["ctrl", "shift"], key: "x" }}
+        shortcut={Keyboard.Shortcut.Common.RemoveAll}
       />
     </ActionPanel.Section>
   );
