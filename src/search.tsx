@@ -2,6 +2,7 @@ import { useGramContext, withGram } from "./components/with-gram";
 import { useRecentWorkspaces } from "./hooks/use-recent-workspaces";
 import { usePinnedEntries } from "./hooks/use-pinned-entries";
 import { Entry, getEntry, getEntryPrimaryPath, isEntryMultiFolder } from "./lib/entry";
+import { hasLegacyWslMetadata } from "./lib/pinned-entries";
 import { exists } from "./lib/filesystem";
 import {
   Action,
@@ -165,14 +166,15 @@ export function Command() {
 }
 
 function canDisplayEntry(entry: Entry, cliPath: string | null): boolean {
-  return (entry.type === "remote" || exists(entry.uri)) && (!isEntryMultiFolder(entry) || !!cliPath);
+  return (
+    !hasLegacyWslMetadata(entry) &&
+    (entry.type === "remote" || exists(entry.uri)) &&
+    (!isEntryMultiFolder(entry) || !!cliPath)
+  );
 }
 
 function canDisplayWorkspace(workspace: Workspace, cliPath: string | null): boolean {
-  return (
-    (workspace.type === "remote" || exists(workspace.uri) || !!workspace.wsl) &&
-    (!isMultiFolder(workspace) || !!cliPath)
-  );
+  return (workspace.type === "remote" || exists(workspace.uri)) && (!isMultiFolder(workspace) || !!cliPath);
 }
 
 function isPinnedWorkspace(workspace: Workspace, pinnedIds: Set<number>): boolean {
@@ -228,7 +230,7 @@ function OpenInGramAction({ entry, revalidate }: { entry: Entry; revalidate: () 
 
   // Remote (SSH) entries: paths are relative and not usable with the CLI directly;
   // fall back to the URI scheme (ssh://user@host/path) which Zed handles natively.
-  if (entry.type === "remote" && !entry.wsl) {
+  if (entry.type === "remote") {
     return (
       <Action.Open
         title={actionTitle}
