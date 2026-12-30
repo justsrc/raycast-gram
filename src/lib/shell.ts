@@ -13,7 +13,7 @@ const POSIX_SHELL_NAMES = new Set(["sh", "bash", "zsh", "dash", "ksh", "ash", "m
 
 /**
  * Returns true when the given shell path's basename is a known POSIX shell
- * whose `-lc` invocation accepts the POSIX-style command produced by
+ * whose `-ilc` invocation accepts the POSIX-style command produced by
  * `shellEscape`.
  */
 export function isPosixShell(shellPath: string): boolean {
@@ -46,9 +46,17 @@ function getUserShell(): string {
 }
 
 /**
- * Builds the `env -i ...` argv for running `command` and `args` inside a
- * login shell. Extracted from `execWithCleanEnv` so unit tests can inspect
- * the argv without spawning a shell process.
+ * Builds the `env -i ...` argv for running `command` and `args` inside an
+ * interactive login shell. Extracted from `execWithCleanEnv` so unit tests
+ * can assert the `-ilc` flag without spawning a shell process.
+ *
+ * A login-only `-l` shell skips `~/.zshrc`, where tools such as nvm, pyenv,
+ * and oh-my-zsh configure PATH. Adding `-i` loads both login profiles and
+ * interactive rc files, matching a normal terminal and Finder launches of Gram.
+ *
+ * Callers with non-POSIX user shells such as fish, nushell, elvish, xonsh, or
+ * pwsh should pass `/bin/zsh` as `posixShell`, since those shells reject the
+ * POSIX quoting used here. The user's profile still gets sourced by that shell.
  */
 export function buildCleanEnvArgs(command: string, args: string[], posixShell: string, home: string): string[] {
   const escapedArgs = args.map(shellEscape).join(" ");
@@ -59,23 +67,16 @@ export function buildCleanEnvArgs(command: string, args: string[], posixShell: s
     `HOME=${home}`,
     `USER=${process.env.USER || userInfo().username}`,
     posixShell,
-    // -l = login shell (sources login profiles like .zprofile), -c = execute command string
-    "-lc",
+    // Flags: interactive shell (-i), login shell (-l), execute command string (-c).
+    "-ilc",
     shellCommand,
   ];
 }
 
 /**
- * Executes a command in an isolated environment using `env -i` and a login shell
- * to prevent child processes from inheriting Raycast's environment variables.
- *
- * The approach:
- * 1. `env -i` clears inherited environment variables (including standard PATH).
- * 2. HOME and USER are passed into the process environment.
- * 3. A POSIX-compatible shell executes with `-lc` (non-interactive login shell).
- *
- * Note: `-lc` only sources login profiles (e.g. `~/.zprofile`, `~/.bash_profile`).
- * Interactive configurations like `~/.zshrc` are not loaded.
+ * Executes a command with a clean environment using `env -i` and an
+ * interactive login shell. This isolates child processes from Raycast's
+ * environment variables while resolving the user's terminal PATH.
  */
 export async function execWithCleanEnv(command: string, args: string[]): Promise<void> {
   const userShell = getUserShell();

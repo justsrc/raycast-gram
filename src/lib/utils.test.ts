@@ -109,9 +109,16 @@ describe("isPosixShell", () => {
 });
 
 describe("buildCleanEnvArgs", () => {
+  it("runs the shell as interactive+login (-ilc), not just login (-lc)", () => {
+    // `-lc` skips `~/.zshrc`, where users commonly set PATH.
+    const args = buildCleanEnvArgs("/usr/local/bin/gram", ["/some/project"], "/bin/zsh", "/Users/test");
+    expect(args).toContain("-ilc");
+    expect(args).not.toContain("-lc");
+  });
+
   it("passes HOME and the given shell through", () => {
     const args = buildCleanEnvArgs("cmd", [], "/bin/bash", "/Users/test");
-    expect(args).toEqual(["-i", "HOME=/Users/test", expect.stringMatching(/^USER=/), "/bin/bash", "-lc", "'cmd' "]);
+    expect(args).toEqual(["-i", "HOME=/Users/test", expect.stringMatching(/^USER=/), "/bin/bash", "-ilc", "'cmd' "]);
   });
 
   it("shell-escapes the command and its arguments", () => {
