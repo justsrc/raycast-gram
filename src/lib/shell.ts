@@ -46,6 +46,26 @@ function getUserShell(): string {
 }
 
 /**
+ * Builds the `env -i ...` argv for running `command` and `args` inside a
+ * login shell. Extracted from `execWithCleanEnv` so unit tests can inspect
+ * the argv without spawning a shell process.
+ */
+export function buildCleanEnvArgs(command: string, args: string[], posixShell: string, home: string): string[] {
+  const escapedArgs = args.map(shellEscape).join(" ");
+  const shellCommand = `${shellEscape(command)} ${escapedArgs}`;
+
+  return [
+    "-i",
+    `HOME=${home}`,
+    `USER=${process.env.USER || userInfo().username}`,
+    posixShell,
+    // -l = login shell (sources login profiles like .zprofile), -c = execute command string
+    "-lc",
+    shellCommand,
+  ];
+}
+
+/**
  * Executes a command in an isolated environment using `env -i` and a login shell
  * to prevent child processes from inheriting Raycast's environment variables.
  *
@@ -65,19 +85,6 @@ export async function execWithCleanEnv(command: string, args: string[]): Promise
   // Note: Falling back to /bin/zsh will not load config files from non-POSIX shells (e.g. config.fish).
   const posixShell = isPosixShell(userShell) ? userShell : "/bin/zsh";
 
-  const escapedArgs = args.map(shellEscape).join(" ");
-  const shellCommand = `${shellEscape(command)} ${escapedArgs}`;
-
-  // `env -i` starts with an empty environment.
-  // -l = login shell (sources login profiles like .zprofile), -c = execute command string
   const user = userInfo();
-
-  await execFilePromise("env", [
-    "-i",
-    `HOME=${process.env.HOME || user.homedir}`,
-    `USER=${process.env.USER || user.username}`,
-    posixShell,
-    "-lc",
-    shellCommand,
-  ]);
+  await execFilePromise("env", buildCleanEnvArgs(command, args, posixShell, process.env.HOME || user.homedir));
 }
