@@ -6,7 +6,7 @@ export type GramWorkspaceType = "local" | "remote";
 
 export interface GramBaseWorkspace {
   id: number;
-  timestamp: number;
+  timestamp: number | string;
   type: GramWorkspaceType;
   paths: string;
   paths_order: string | null;
