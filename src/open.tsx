@@ -42,7 +42,7 @@ export default async function openWithGram() {
     }
 
     for (const path of paths) {
-      await open(encodeURI(path), app);
+      await open(path, app);
     }
     await closeMainWindow();
   } catch (error) {
